@@ -15,9 +15,8 @@ content_margin_right = 4.0
 content_margin_bottom = 4.0
 
 [node name="UI Window" type="PanelContainer" unique_id=1237870241 node_paths=PackedStringArray("label_display", "close_button", "children_viewport")]
-visible = false
-offset_right = 28.0
-offset_bottom = 35.0
+offset_right = 310.0
+offset_bottom = 232.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_uo86g")
 script = ExtResource("1_uo86g")
 label_display = NodePath("Panel/Contents/Header/Label")

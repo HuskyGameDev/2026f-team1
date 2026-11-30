@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://djk0wy07otvep"]
 
-[ext_resource type="Texture2D" uid="uid://dsxvxq8fsw6nm" path="res://Assets/background.png" id="1_pfbgl"]
+[ext_resource type="Texture2D" uid="uid://dsxvxq8fsw6nm" path="res://Assets/Textures/background.png" id="1_pfbgl"]
+[ext_resource type="Script" uid="uid://bd52rcusi5m0e" path="res://Assets/Scripts/timelabel.gd" id="2_lcp10"]
 [ext_resource type="PackedScene" uid="uid://d1im62adni5bv" path="res://Assets/Scenes/canvas_layer.tscn" id="3_lcp10"]
+[ext_resource type="AudioStream" uid="uid://c4wloxihc7gp1" path="res://Assets/Sound/Musakv3_ultracompressed_static.mp3" id="4_hni1o"]
+[ext_resource type="AudioStream" uid="uid://v57luoigw8mx" path="res://Assets/Sound/ambience_resource.tres" id="5_hni1o"]
 
 [node name="Game" type="Node2D" unique_id=1737606828]
 
@@ -19,7 +22,7 @@ text = "Start"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Background" unique_id=1152584439]
+[node name="TimeLabel" type="Label" parent="Background" unique_id=1152584439]
 offset_left = 613.3333
 offset_top = 363.33328
 offset_right = 796.6667
@@ -27,5 +30,17 @@ offset_bottom = 419.99997
 text = "XX:xx:xx XX/xx/XXXX"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("2_lcp10")
 
 [node name="Main" parent="." unique_id=1113739007 instance=ExtResource("3_lcp10")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=990400571]
+stream = ExtResource("4_hni1o")
+volume_db = -3.0
+autoplay = true
+parameters/looping = true
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=547130326]
+stream = ExtResource("5_hni1o")
+volume_db = -15.0
+autoplay = true

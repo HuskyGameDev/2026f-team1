@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://y8cqola3mo6m"]
+
+[ext_resource type="Texture2D" uid="uid://kcqrwhn8v5ja" path="res://Assets/Textures/tab_c.png" id="1_yvefi"]
+[ext_resource type="Texture2D" uid="uid://1bo3sk1vjeow" path="res://Assets/Textures/tab_o.png" id="2_mxhfu"]
+[ext_resource type="Script" uid="uid://pupqmlikrom5" path="res://Assets/Scripts/UI/Main/app_button.gd" id="3_yvefi"]
+[ext_resource type="AudioStream" uid="uid://ckevgsmj4s404" path="res://Assets/Sound/WoN_UI_SFX_1_BC.wav" id="4_40d4q"]
+[ext_resource type="AudioStream" uid="uid://utdu0thogfl2" path="res://Assets/Sound/WoN_UI_SFX_2_BC.wav" id="5_jryql"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jryql"]
+texture = ExtResource("1_yvefi")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sjc73"]
+texture = ExtResource("2_mxhfu")
+
+[node name="AppButton" type="Button" unique_id=1758972888]
+custom_minimum_size = Vector2(150, 0)
+theme_override_styles/normal = SubResource("StyleBoxTexture_jryql")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sjc73")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jryql")
+toggle_mode = true
+text = "App Name Here"
+script = ExtResource("3_yvefi")
+
+[node name="On" type="AudioStreamPlayer" parent="." unique_id=239980876]
+stream = ExtResource("4_40d4q")
+
+[node name="Off" type="AudioStreamPlayer" parent="." unique_id=860958013]
+stream = ExtResource("5_jryql")

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c2tfxsohwv4c3"]
 
-[ext_resource type="Texture2D" uid="uid://ban7rd7eqwa12" path="res://Assets/1.jpg" id="1_1w8gm"]
 [ext_resource type="Script" uid="uid://c810n1b3cf3h4" path="res://Assets/Scripts/buttons.gd" id="1_583xk"]
-[ext_resource type="Texture2D" uid="uid://k5giioji35sk" path="res://Assets/border.png" id="2_aa44o"]
-[ext_resource type="AudioStream" uid="uid://dl5yn365tn5rh" path="res://Assets/eagle.mp3" id="4_gmbkg"]
+[ext_resource type="Texture2D" uid="uid://bt2f6axjke6tu" path="res://Assets/Textures/Title.jpg" id="1_u0p3m"]
+[ext_resource type="Texture2D" uid="uid://k5giioji35sk" path="res://Assets/Textures/border.png" id="2_aa44o"]
+[ext_resource type="AudioStream" uid="uid://dl5yn365tn5rh" path="res://Assets/Sound/eagle.mp3" id="4_gmbkg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aa44o"]
 
@@ -21,10 +21,13 @@ texture = ExtResource("2_aa44o")
 
 [node name="Title" type="Node2D" unique_id=807488529]
 
-[node name="BG" type="Sprite2D" parent="." unique_id=1929409152]
-position = Vector2(576, 323.99997)
-scale = Vector2(0.6, 0.59999996)
-texture = ExtResource("1_1w8gm")
+[node name="TextureRect" type="TextureRect" parent="." unique_id=81117997]
+offset_right = 1152.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_u0p3m")
+expand_mode = 1
 
 [node name="NewGame" type="Button" parent="." unique_id=1331309940 node_paths=PackedStringArray("sfx_eagle")]
 offset_left = 448.0

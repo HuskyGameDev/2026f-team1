@@ -1,0 +1,47 @@
+{
+	"Money": {
+		"Name": "Money",
+		"Color": "50cc50",
+		"BaseValue": 1,
+		"BaseQuantity": 1,
+		"Elasticity": 0,
+		"Flux": 1,
+		"Snap": 1
+	},
+	"Iron": {
+		"Name": "Iron",
+		"Color": "ccaa80",
+		"BaseValue": 500,
+		"BaseQuantity": 10000,
+		"Elasticity": 0.6,
+		"Flux": 500,
+		"Snap": 25
+	},
+	"Wood": {
+		"Name": "Wood",
+		"Color": "aa6450",
+		"BaseValue": 200,
+		"BaseQuantity": 20000,
+		"Elasticity": 0.3,
+		"Flux": 500,
+		"Snap": 30
+	},
+	"Steel": {
+		"Name": "Steel",
+		"Color": "5080aa",
+		"BaseValue": 1200,
+		"BaseQuantity": 6000,
+		"Elasticity": 0.4,
+		"Flux": 1000,
+		"Snap": 20
+	},
+	"Furniture": {
+		"Name": "Furniture",
+		"Color": "aacc50",
+		"BaseValue": 2000,
+		"BaseQuantity": 3000,
+		"Elasticity": 1.2,
+		"Flux": 400,
+		"Snap": 10
+	}
+}

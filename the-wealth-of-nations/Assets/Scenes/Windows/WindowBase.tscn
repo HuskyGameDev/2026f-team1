@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bdmux3aeeibfy"]
+
+[ext_resource type="FontFile" uid="uid://7xm7e2yg5l7m" path="res://Assets/Fonts/PTSansNarrow-Regular.ttf" id="1_4vkk5"]
+[ext_resource type="Script" uid="uid://b03hjnpbdghr6" path="res://Assets/Scripts/UI/Main/window_base.gd" id="1_uiicu"]
+[ext_resource type="Texture2D" uid="uid://dabg5l64u5lnh" path="res://Assets/Textures/NodePath2.png" id="2_082gc"]
+
+[node name="WindowBase" type="MarginContainer" unique_id=1427924071 node_paths=PackedStringArray("label_display", "close_button", "children_viewport")]
+anchors_preset = -1
+script = ExtResource("1_uiicu")
+label_display = NodePath("VBoxContainer/HBoxContainer/Title")
+close_button = NodePath("VBoxContainer/HBoxContainer/Button")
+children_viewport = NodePath("VBoxContainer/Contents")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=417862837]
+texture_filter = 1
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_082gc")
+region_rect = Rect2(0, 0, 35, 37)
+patch_margin_left = 3
+patch_margin_top = 35
+patch_margin_right = 33
+patch_margin_bottom = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=780910808]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1878368418]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=529193958]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -2)
+offset_transform_visual_only = false
+mouse_filter = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_4vkk5")
+theme_override_font_sizes/font_size = 28
+text = "Window Name"
+
+[node name="Buffer" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=332344210]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2084899995]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(-2, 2)
+offset_transform_visual_only = false
+flat = true
+
+[node name="Contents" type="MarginContainer" parent="VBoxContainer" unique_id=1924933220]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5

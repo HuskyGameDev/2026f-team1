@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d0x2gb5sfp4ek"]
+
+[ext_resource type="Script" uid="uid://bikqpwa5owjum" path="res://Assets/Scripts/UI/Commands/msg_board.gd" id="1_2xsfc"]
+[ext_resource type="FontFile" uid="uid://bfg7htbtxwdwi" path="res://Assets/Fonts/RobotoMono-Regular.ttf" id="2_b04mo"]
+[ext_resource type="FontFile" uid="uid://j6rk7u8r4kii" path="res://Assets/Fonts/RobotoMono-Bold.ttf" id="3_vpsqh"]
+[ext_resource type="FontFile" uid="uid://bjt334enan65c" path="res://Assets/Fonts/RobotoMono-BoldItalic.ttf" id="4_jxg6y"]
+[ext_resource type="FontFile" uid="uid://ucm8m0q6ujfb" path="res://Assets/Fonts/RobotoMono-Italic.ttf" id="5_8qxfe"]
+[ext_resource type="AudioStream" uid="uid://bxxwsjp30dtb4" path="res://Assets/Sound/WoN_UI_MnK_1_BC.wav" id="6_vpsqh"]
+[ext_resource type="AudioStream" uid="uid://c8tbojklvvxdt" path="res://Assets/Sound/WoN_UI_MnK_3_BC.wav" id="7_jxg6y"]
+[ext_resource type="AudioStream" uid="uid://dhcmh1sh61shh" path="res://Assets/Sound/WoN_Money_SFX_1_BC.wav" id="8_8qxfe"]
+
+[node name="MsgBoard" type="Control" unique_id=577102138]
+custom_minimum_size = Vector2(400, 250)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2xsfc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1388280003]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1433794968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="console" type="RichTextLabel" parent="ColorRect/VBoxContainer" unique_id=1846255763]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_b04mo")
+theme_override_fonts/bold_font = ExtResource("3_vpsqh")
+theme_override_fonts/bold_italics_font = ExtResource("4_jxg6y")
+theme_override_fonts/italics_font = ExtResource("5_8qxfe")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/mono_font_size = 12
+bbcode_enabled = true
+scroll_following = true
+vertical_alignment = 2
+
+[node name="input" type="LineEdit" parent="ColorRect/VBoxContainer" unique_id=1272763384]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_b04mo")
+theme_override_font_sizes/font_size = 12
+placeholder_text = "enter admin command"
+keep_editing_on_text_submit = true
+
+[node name="Typing" type="AudioStreamPlayer" parent="." unique_id=941771566]
+stream = ExtResource("6_vpsqh")
+volume_db = -5.0
+max_polyphony = 20
+
+[node name="Submit" type="AudioStreamPlayer" parent="." unique_id=181629914]
+stream = ExtResource("7_jxg6y")
+
+[node name="Purchase" type="AudioStreamPlayer" parent="." unique_id=1550020523]
+stream = ExtResource("8_8qxfe")
+
+[connection signal="text_changed" from="ColorRect/VBoxContainer/input" to="." method="_on_input_text_changed"]
+[connection signal="text_submitted" from="ColorRect/VBoxContainer/input" to="." method="_on_input_text_submitted"]
