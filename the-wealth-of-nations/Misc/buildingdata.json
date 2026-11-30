@@ -5,13 +5,11 @@
 		"Cost": 100000,
 		"Inputs": [
 		],
-		"Outputs": [
-			{
-				"name": "Iron",
-				"amt": 1,
-				"rate": 10
-			}
-		]
+		"Output": {
+			"name": "Iron",
+			"amt": 1,
+			"rate": 10
+		}
 	},
 	"timbermill1": {
 		"Name": "Timber Mill",
@@ -19,13 +17,11 @@
 		"Cost": 150000,
 		"Inputs": [
 		],
-		"Outputs": [
-			{
-				"name": "Wood",
-				"amt": 1,
-				"rate": 15
-			}
-		]
+		"Output": {
+			"name": "Wood",
+			"amt": 1,
+			"rate": 15
+		}
 	},
 	"steelfoundry1": {
 		"Name": "Steel Foundry",
@@ -37,15 +33,13 @@
 				"amt": 2
 			}
 		],
-		"Outputs": [
-			{
-				"name": "Steel",
-				"amt": 1,
-				"rate": 5
-			}
-		]
+		"Output": {
+			"name": "Steel",
+			"amt": 1,
+			"rate": 5
+		}
 	},
-	"funiturefactory1": {
+	"furniturefactory1": {
 		"Name": "Furniture Factory",
 		"Color": "aacc50",
 		"Cost": 400000,
@@ -59,12 +53,10 @@
 				"amt": 1
 			}
 		],
-		"Outputs": [
-			{
-				"name": "Furniture",
-				"amt": 1,
-				"rate": 2.5
-			}
-		]
+		"Output": {
+			"name": "Furniture",
+			"amt": 1,
+			"rate": 2.5
+		}
 	}
 }

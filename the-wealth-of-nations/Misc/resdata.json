@@ -12,36 +12,36 @@
 		"Name": "Iron",
 		"Color": "ccaa80",
 		"BaseValue": 500,
-		"BaseQuantity": 10000,
+		"BaseQuantity": 20000,
 		"Elasticity": 0.6,
-		"Flux": 500,
-		"Snap": 25
+		"Flux": 300,
+		"Snap": 5
 	},
 	"Wood": {
 		"Name": "Wood",
 		"Color": "aa6450",
 		"BaseValue": 200,
-		"BaseQuantity": 20000,
+		"BaseQuantity": 40000,
 		"Elasticity": 0.3,
-		"Flux": 500,
-		"Snap": 30
+		"Flux": 400,
+		"Snap": 10
 	},
 	"Steel": {
 		"Name": "Steel",
 		"Color": "5080aa",
-		"BaseValue": 1200,
-		"BaseQuantity": 6000,
+		"BaseValue": 1300,
+		"BaseQuantity": 10000,
 		"Elasticity": 0.4,
-		"Flux": 1000,
-		"Snap": 20
+		"Flux": 600,
+		"Snap": 8
 	},
 	"Furniture": {
 		"Name": "Furniture",
 		"Color": "aacc50",
-		"BaseValue": 2000,
-		"BaseQuantity": 3000,
+		"BaseValue": 2200,
+		"BaseQuantity": 5000,
 		"Elasticity": 1.2,
-		"Flux": 400,
-		"Snap": 10
+		"Flux": 250,
+		"Snap": 3
 	}
 }

@@ -1,8 +1,10 @@
 extends Node
 
+signal reportDay(print: String)
+
 @export var init_time := 0 # milliseconds
 @export var accum_time := 0 # milliseconds
-@export var interval := 10000 # milliseconds per interval
+@export var interval := 1000 # milliseconds per interval
 @export var buildings: Array[Building] = []
 @export var initstate := false
 
@@ -20,6 +22,7 @@ extends Node
 @onready var worldpriceYesterday: Dictionary[String, int] = {
 	"Money": 1
 }
+@onready var scheduledExecution: Dictionary[int, Array] = {}
 
 func startup():
 	init_time = Time.get_ticks_msec()
@@ -34,10 +37,13 @@ func startup():
 			worldsupply.set(r, resdata[r]["BaseQuantity"])
 	initstate = true
 
-func buyBuilding(type: String) -> bool:
-	if(!data.has(type)): return false
-	
-	return true
+func buyBuilding(type: String) -> int:
+	if(!data.has(type)): return 2
+	var cost: int = data[type]["Cost"]
+	if(resources["Money"] < cost): return 1
+	buildings.append(Building.new(type, data))
+	resources["Money"] -= cost
+	return 0
 
 func _process(_delta: float) -> void:
 	if(!initstate): return
@@ -50,6 +56,24 @@ func _process(_delta: float) -> void:
 		for r in resdata:
 			updateResourceValue(r)
 			print(r + " = $" + str(worldprice[r]) + " : " + str(worldsupply[r]))
+	if(passed > 0):
+		submitReport()
+	scheduledExecution.clear()
+	for b in buildings:
+		b.queueActions(accum_time)
+	scheduledExecution.sort()
+	for arr in scheduledExecution.values():
+		for out in arr:
+			if(!out is Dictionary): continue
+			var escape := false
+			for item in out["Inputs"]:
+				if(!resources.has(item["name"]) || resources[item["name"]] < item["amt"]):
+					escape = true
+					break
+			if(escape): continue
+			for item in out["Inputs"]:
+				resources[item["name"]] -= item["amt"]
+			resources[out["name"]] += out["amt"]
 
 func updateResourceValue(res: String):
 	if(!resdata.has(res)): return
@@ -93,4 +117,16 @@ func resourceBuy(res: String, amt: int) -> Array:
 	resources["Money"] -= floori(price * amt)
 	updateWorldPrice(res)
 	return [price, amt] # price bought, amt bought
-	
+
+func submitReport():
+	var text := ""
+	text += "[b]Today's Report[/b] : \n"
+	for r in resources:
+		text += "  "
+		text += "[color=" + resdata[r]["Color"] + "]" + resdata[r]["Name"] + "[/color]"
+		text += " : Quant = "
+		text += str(resources[r])
+		text += " , Value = $"
+		text += str(worldprice[r])
+		text += "\n"
+	reportDay.emit(text)

@@ -6,9 +6,11 @@ static var inst : Main
 @export var msg_board : Control
 @export var hr_menu : Control
 @export var rnd_menu : Control
+@export var plot_menu : Control
 var msg_window : WindowBase
 var hr_window : WindowBase
 var rnd_window : WindowBase
+var plot_window : WindowBase
 
 @onready var menutabs := $"Menu Tabs"
 
@@ -20,6 +22,8 @@ func _ready() -> void:
 	addButton("HR Dept", hr_window)
 	push_window("rnd_window", "rnd_menu", "Research Tree")
 	addButton("RnD Dept", rnd_window)
+	push_window("plot_window", "plot_menu", "Trade Monitor")
+	addButton("Trade", plot_window)
 	GameManager.startup()
 
 func push_window(window: String, menu: String, windowName: String) :

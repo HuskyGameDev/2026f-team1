@@ -8,6 +8,9 @@ extends Control
 
 var logs: Array[String] = []
 
+func _ready() -> void:
+	GameManager.reportDay.connect(printReport)
+
 func _on_input_text_changed(_new_text: String) -> void:
 	typingSound.play()
 
@@ -54,6 +57,9 @@ func execute(command: String):
 		"sell": 
 			argPrint(args, "ffff50", "8050ff", "50ffff")
 			resSell(args)
+		"build": 
+			argPrint(args, "ffff50", "ff8050")
+			build(args)
 		"help": 
 			argPrint(args, "ffff50", "ffffff")
 			help(args)
@@ -140,6 +146,14 @@ func resSell(args: Array[String]):
 	addLine(" Final Sale Price : " + addBold(addColor("$" + str(retArr[1] * retArr[0]), "50ff50")))
 	purchaseSound.play()
 
+func build(args: Array[String]):
+	if(args.size() < 2 || !GameManager.data.has(args[1])):
+		addLine(addColor("Failed! Inproper args!", "ff5050"))
+		return
+	var result := GameManager.buyBuilding(args[1])
+	match(result):
+		_: addLine("Wildcard Result -> " + str(result))
+
 func help(_args: Array[String]):
 	addLine(addColor("pds", "ffff50") + " : Prints the dataset for buildings")
 	addLine(addColor("ptt", "ffff50") + " : Prints the dataset for tech tree")
@@ -162,6 +176,9 @@ func help(_args: Array[String]):
 		addColor(" {type}", "8050ff") + 
 		addColor(" {amt}", "50ffff") + 
 		" : Sells up to 100 the resource {type} with 10% tax. {amt} will be adjusted based on current company stockpile.")
+	addLine(addColor("build", "ffff50") + 
+		addColor(" {type}", "ff8050") +
+		" : Builds the provided building, assuming you have the funds.")
 
 func argPrint(args: PackedStringArray, ...colors: Array) -> void:
 	var text := ""
@@ -182,3 +199,7 @@ func addColor(text: String, color: String) -> String:
 func addBold(text: String, condition := true) -> String:
 	if(!condition): return text
 	return "[b]" + text + "[/b]"
+
+func printReport(text: String):
+	addLine(text)
+	refresh()
