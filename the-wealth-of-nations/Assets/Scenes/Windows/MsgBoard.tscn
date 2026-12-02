@@ -72,5 +72,6 @@ stream = ExtResource("7_jxg6y")
 [node name="Purchase" type="AudioStreamPlayer" parent="." unique_id=1550020523]
 stream = ExtResource("8_8qxfe")
 
+[connection signal="meta_clicked" from="ColorRect/VBoxContainer/console" to="." method="_on_console_meta_clicked"]
 [connection signal="text_changed" from="ColorRect/VBoxContainer/input" to="." method="_on_input_text_changed"]
 [connection signal="text_submitted" from="ColorRect/VBoxContainer/input" to="." method="_on_input_text_submitted"]

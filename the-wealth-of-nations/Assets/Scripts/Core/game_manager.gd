@@ -1,31 +1,34 @@
 extends Node
 
 signal reportDay(print: String)
+signal addBuildingLists(buildingSet: Dictionary)
+signal builtBuilding
 
-@export var init_time := 0 # milliseconds
-@export var accum_time := 0 # milliseconds
-@export var interval := 1000 # milliseconds per interval
+@export var currentTimestamp := 0.0
+@export var interval := 10.0 # seconds per interval
 @export var buildings: Array[Building] = []
 @export var initstate := false
+@export var processLock := false
 
 @onready var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Misc/buildingdata.json"))
 @onready var resdata: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Misc/resdata.json"))
-@onready var resources: Dictionary[String, int] = {
-	"Money": 400000
+@export var resources: Dictionary[String, int] = {
+	"Money": 300000
 }
-@onready var worldsupply: Dictionary[String, int] = {
+@export var worldsupply: Dictionary[String, int] = {
 	"Money": 1
 }
-@onready var worldprice: Dictionary[String, int] = {
+@export var worldprice: Dictionary[String, int] = {
 	"Money": 1
 }
-@onready var worldpriceYesterday: Dictionary[String, int] = {
+@export var worldpriceYesterday: Dictionary[String, int] = {
 	"Money": 1
 }
-@onready var scheduledExecution: Dictionary[int, Array] = {}
+@export var scheduledExecution: Dictionary[float, Array] = {}
+@export var buildingTypeCounts: Dictionary[String, int] = {}
+@export var resourceTextures: Dictionary[String, Texture2D] = {}
 
 func startup():
-	init_time = Time.get_ticks_msec()
 	for r in resdata:
 		if(!resources.has(r)):
 			resources.set(r, 0)
@@ -35,6 +38,14 @@ func startup():
 			worldpriceYesterday.set(r, resdata[r]["BaseValue"])
 		if(!worldsupply.has(r)):
 			worldsupply.set(r, resdata[r]["BaseQuantity"])
+		if(!resourceTextures.has(r)):
+			resourceTextures.set(r, load(
+				resdata[r].get_or_add("File", "res://Assets/Textures/Resources/placeholder.png"))
+			)
+	for b in data:
+		if(!buildingTypeCounts.has(b)):
+			buildingTypeCounts.set(b, 0)
+	addBuildingLists.emit(buildingTypeCounts)
 	initstate = true
 
 func buyBuilding(type: String) -> int:
@@ -43,37 +54,31 @@ func buyBuilding(type: String) -> int:
 	if(resources["Money"] < cost): return 1
 	buildings.append(Building.new(type, data))
 	resources["Money"] -= cost
+	builtBuilding.emit()
 	return 0
 
-func _process(_delta: float) -> void:
-	if(!initstate): return
-	var oldtime := accum_time
-	accum_time = Time.get_ticks_msec() - init_time;
+func _process(delta: float) -> void:
+	if(!initstate || processLock): return
+	processLock = true
+	var passedTime = delta / interval 
+	var oldTimestamp = currentTimestamp
+	currentTimestamp += passedTime
+	var passedDays = floor(currentTimestamp) - floor(oldTimestamp)
 	# passed is number of intervals since last process loop.
 	@warning_ignore("integer_division")
-	var passed = floor(accum_time / interval) - floor(oldtime / interval)
-	for i in range(passed):
+	for i in range(passedDays):
 		for r in resdata:
 			updateResourceValue(r)
-			print(r + " = $" + str(worldprice[r]) + " : " + str(worldsupply[r]))
-	if(passed > 0):
+			#print(r + " = $" + str(worldprice[r]) + " : " + str(worldsupply[r]))
+	if(passedDays > 0):
 		submitReport()
-	scheduledExecution.clear()
+	#print(accum_time)
 	for b in buildings:
-		b.queueActions(accum_time)
-	scheduledExecution.sort()
-	for arr in scheduledExecution.values():
-		for out in arr:
-			if(!out is Dictionary): continue
-			var escape := false
-			for item in out["Inputs"]:
-				if(!resources.has(item["name"]) || resources[item["name"]] < item["amt"]):
-					escape = true
-					break
-			if(escape): continue
-			for item in out["Inputs"]:
-				resources[item["name"]] -= item["amt"]
-			resources[out["name"]] += out["amt"]
+		b.queueActions(currentTimestamp)
+	#print(scheduledExecution)
+	processBuildingEvent()
+	#print(scheduledExecution)
+	processLock = false
 
 func updateResourceValue(res: String):
 	if(!resdata.has(res)): return
@@ -97,7 +102,7 @@ func normalizedRandom(j: float):
 
 func resourceSell(res: String, amt: int) -> Array:
 	if(!resdata.has(res) || res == "Money"): return []
-	var price := worldprice[res] * 0.9
+	var price := worldprice[res] * 0.95
 	var quant := resources[res]
 	amt = min(quant, amt, 100)
 	worldsupply[res] += amt
@@ -109,7 +114,7 @@ func resourceSell(res: String, amt: int) -> Array:
 func resourceBuy(res: String, amt: int) -> Array:
 	if(!resdata.has(res) || res == "Money"): return []
 	var wallet := resources["Money"]
-	var price := worldprice[res] * 1.1
+	var price := worldprice[res] * 1.05
 	var quant := worldsupply[res]
 	amt = min(quant, amt, wallet / price, 100)
 	worldsupply[res] -= amt
@@ -130,3 +135,21 @@ func submitReport():
 		text += str(worldprice[r])
 		text += "\n"
 	reportDay.emit(text)
+
+func processBuildingEvent():
+	scheduledExecution.sort()
+	for event in scheduledExecution:
+		var arr = scheduledExecution[event]
+		scheduledExecution.erase(event)
+		for eventname in arr:
+			var out = data[eventname]
+			if(!out is Dictionary): continue
+			var escape := false
+			for item in out["Inputs"]:
+				if(!resources.has(item["name"]) || resources[item["name"]] < item["amt"]):
+					escape = true
+					break
+			if(escape): continue
+			for item in out["Inputs"]:
+				resources[item["name"]] -= item["amt"]
+			resources[out["Output"]["name"]] += out["Output"]["amt"]

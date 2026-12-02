@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bwbxjkbko24kg"]
+
+[node name="Region Menu" type="PanelContainer" unique_id=498165726]
+
+[node name="Building List" type="VBoxContainer" parent="." unique_id=325530226]
+layout_mode = 2

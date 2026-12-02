@@ -2,6 +2,7 @@
 	"Money": {
 		"Name": "Money",
 		"Color": "50cc50",
+		"File": "res://Assets/Textures/Resources/money.png",
 		"BaseValue": 1,
 		"BaseQuantity": 1,
 		"Elasticity": 0,
@@ -11,36 +12,40 @@
 	"Iron": {
 		"Name": "Iron",
 		"Color": "ccaa80",
+		"File": "res://Assets/Textures/Resources/iron.png",
 		"BaseValue": 500,
 		"BaseQuantity": 20000,
-		"Elasticity": 0.6,
-		"Flux": 300,
+		"Elasticity": 0.8,
+		"Flux": 500,
 		"Snap": 5
 	},
 	"Wood": {
 		"Name": "Wood",
 		"Color": "aa6450",
-		"BaseValue": 200,
+		"File": "res://Assets/Textures/Resources/wood.png",
+		"BaseValue": 250,
 		"BaseQuantity": 40000,
-		"Elasticity": 0.3,
+		"Elasticity": 0.5,
 		"Flux": 400,
 		"Snap": 10
 	},
 	"Steel": {
 		"Name": "Steel",
 		"Color": "5080aa",
-		"BaseValue": 1300,
+		"File": "res://Assets/Textures/Resources/steel.png",
+		"BaseValue": 1800,
 		"BaseQuantity": 10000,
-		"Elasticity": 0.4,
-		"Flux": 600,
+		"Elasticity": 0.7,
+		"Flux": 800,
 		"Snap": 8
 	},
 	"Furniture": {
 		"Name": "Furniture",
 		"Color": "aacc50",
-		"BaseValue": 2200,
+		"File": "res://Assets/Textures/Resources/furn.png",
+		"BaseValue": 2700,
 		"BaseQuantity": 5000,
-		"Elasticity": 1.2,
+		"Elasticity": 1.6,
 		"Flux": 250,
 		"Snap": 3
 	}

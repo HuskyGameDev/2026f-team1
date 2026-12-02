@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://4iqan0xj7rp4"]
+
+[ext_resource type="Texture2D" uid="uid://r3uj1ku44ksx" path="res://Assets/Textures/Resources/Factory.png" id="1_rs8wi"]
+[ext_resource type="Script" uid="uid://cea5u64ohafni" path="res://Assets/Scripts/UI/Region View/buildplace.gd" id="2_nkdab"]
+
+[node name="Buildplace" type="TextureRect" unique_id=1050437786]
+offset_right = 16.0
+offset_bottom = 16.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, -8)
+offset_transform_visual_only = false
+texture = ExtResource("1_rs8wi")
+stretch_mode = 2
+script = ExtResource("2_nkdab")

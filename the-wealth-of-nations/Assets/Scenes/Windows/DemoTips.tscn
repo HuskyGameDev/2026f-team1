@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bru3rx6x0vofk"]
+
+[ext_resource type="FontFile" uid="uid://iy1iiumlg6e5" path="res://Assets/Fonts/Cuprum-Bold.ttf" id="1_jd5kn"]
+
+[node name="DemoTips" type="ColorRect" unique_id=1780535948]
+custom_minimum_size = Vector2(300, 300)
+color = Color(0.93333334, 0.8666667, 0.8, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1032393056]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+theme_override_fonts/normal_font = ExtResource("1_jd5kn")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Welcome to Wealth of Nations!
+
+You have been invited to grow and manage this company!
+
+To start, check the Holdings tab and consider building something. Buildings can either produce raw materials, or craft from existing ones.
+
+Then, check the Trade tab to buy and sell resources. (NOT IMPLEMENTED) It is advised you monitor the fluxuating prices closely.
+
+When in doubt, consult the terminal. Use \"help\" in the terminal tab labeled \"Commands\" to see a list of commands. All UI interactions can also be made via this terminal.
+
+[FOR THE DEMO] There are also a number of admin commands to have fun with! :D"

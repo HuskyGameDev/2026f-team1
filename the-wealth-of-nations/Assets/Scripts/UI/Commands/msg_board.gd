@@ -10,6 +10,7 @@ var logs: Array[String] = []
 
 func _ready() -> void:
 	GameManager.reportDay.connect(printReport)
+	EventBus.pushConsoleCommand.connect(execute)
 
 func _on_input_text_changed(_new_text: String) -> void:
 	typingSound.play()
@@ -18,7 +19,6 @@ func _on_input_text_submitted(new_text: String) -> void:
 	if(new_text.is_empty()): return
 	submitSound.play()
 	execute(new_text)
-	refresh()
 	input.text = ""
 
 func addLine(s: String):
@@ -39,6 +39,9 @@ func execute(command: String):
 		"pb": 
 			argPrint(args, "ffff50", "ffffff")
 			printBuildings(args)
+		"pbn": 
+			argPrint(args, "ffff50", "ffffff")
+			printBuildingNames(args)
 		"money": 
 			argPrint(args, "ffff50", "50ff50")
 			operateMoney(args)
@@ -64,6 +67,7 @@ func execute(command: String):
 			argPrint(args, "ffff50", "ffffff")
 			help(args)
 		_: failedCommand(args)
+	refresh()
 
 func printDataset(_args: Array[String]):
 	addLine(JSON.stringify(GameManager.data, "    ", false))
@@ -73,6 +77,9 @@ func printTechTree(_args: Array[String]):
 
 func printBuildings(_args: Array[String]):
 	addLine("\n".join(GameManager.buildings))
+	
+func printBuildingNames(_args: Array[String]):
+	addLine("\n".join(GameManager.data.keys()))
 
 func operateMoney(args: Array[String]):
 	if(args.size() >= 2 && args[1].is_valid_int()):
@@ -152,12 +159,18 @@ func build(args: Array[String]):
 		return
 	var result := GameManager.buyBuilding(args[1])
 	match(result):
+		0: 
+			addLine(addColor("Built!", "50cc50"))
+			purchaseSound.play()
+		1: addLine(addColor("Insufficent Funds!", "cc5050"))
+		2: addLine(addColor("Bad Args!", "cc5050"))
 		_: addLine("Wildcard Result -> " + str(result))
 
 func help(_args: Array[String]):
 	addLine(addColor("pds", "ffff50") + " : Prints the dataset for buildings")
 	addLine(addColor("ptt", "ffff50") + " : Prints the dataset for tech tree")
 	addLine(addColor("pb", "ffff50") + " : Prints all buildings which exist")
+	addLine(addColor("pbn", "ffff50") + " : Prints building names for building")
 	addLine(addColor("money", "ffff50") + 
 		addColor(" {amt}", "50ff50") + " : Prints money , if {amt} is provided, adds it first.")
 	addLine(addColor("tick", "ffff50") + 
@@ -171,11 +184,11 @@ func help(_args: Array[String]):
 	addLine(addColor("buy", "ffff50") + 
 		addColor(" {type}", "8050ff") + 
 		addColor(" {amt}", "50ffff") + 
-		" : Buys up to 100 of the resource {type} with 10% tax. {amt} will be adjusted based on total available world stock and company funds.")
+		" : Buys up to 100 of the resource {type} with 5% tax. {amt} will be adjusted based on total available world stock and company funds.")
 	addLine(addColor("sell", "ffff50") + 
 		addColor(" {type}", "8050ff") + 
 		addColor(" {amt}", "50ffff") + 
-		" : Sells up to 100 the resource {type} with 10% tax. {amt} will be adjusted based on current company stockpile.")
+		" : Sells up to 100 the resource {type} with 5% tax. {amt} will be adjusted based on current company stockpile.")
 	addLine(addColor("build", "ffff50") + 
 		addColor(" {type}", "ff8050") +
 		" : Builds the provided building, assuming you have the funds.")
@@ -201,5 +214,9 @@ func addBold(text: String, condition := true) -> String:
 	return "[b]" + text + "[/b]"
 
 func printReport(text: String):
-	addLine(text)
+	addLine("[url=\"" + text + "\"]Today's report is ready. Click here to view![/url]")
+	refresh()
+
+func _on_console_meta_clicked(meta: Variant) -> void:
+	addLine(str(meta))
 	refresh()

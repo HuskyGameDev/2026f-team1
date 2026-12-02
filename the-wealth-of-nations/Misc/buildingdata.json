@@ -14,13 +14,13 @@
 	"timbermill1": {
 		"Name": "Timber Mill",
 		"Color": "aa6450",
-		"Cost": 150000,
+		"Cost": 175000,
 		"Inputs": [
 		],
 		"Output": {
 			"name": "Wood",
-			"amt": 1,
-			"rate": 15
+			"amt": 2,
+			"rate": 12
 		}
 	},
 	"steelfoundry1": {
@@ -42,7 +42,7 @@
 	"furniturefactory1": {
 		"Name": "Furniture Factory",
 		"Color": "aacc50",
-		"Cost": 400000,
+		"Cost": 300000,
 		"Inputs": [
 			{
 				"name": "Wood",

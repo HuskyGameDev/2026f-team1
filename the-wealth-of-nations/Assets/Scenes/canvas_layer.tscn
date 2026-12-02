@@ -4,14 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://d0x2gb5sfp4ek" path="res://Assets/Scenes/Windows/MsgBoard.tscn" id="4_0m3kj"]
 [ext_resource type="PackedScene" uid="uid://d0u1616mnjhp7" path="res://Assets/Scenes/hr_menu.tscn" id="4_32q2e"]
 [ext_resource type="PackedScene" uid="uid://bse2liimy808i" path="res://Assets/Scenes/LineGraph/LineGraph.tscn" id="5_0m3kj"]
+[ext_resource type="PackedScene" uid="uid://c7br4ehgfq45x" path="res://Assets/Scenes/BuildingDisplay/WorldBuilding.tscn" id="6_f0fev"]
 [ext_resource type="PackedScene" uid="uid://d1foq8cbl5e7e" path="res://Assets/Scenes/TechTree/TreeVis.tscn" id="6_oufd1"]
+[ext_resource type="PackedScene" uid="uid://bru3rx6x0vofk" path="res://Assets/Scenes/Windows/DemoTips.tscn" id="7_f0fev"]
 
-[node name="Main" type="CanvasLayer" unique_id=1113739007 node_paths=PackedStringArray("msg_board", "hr_menu", "rnd_menu", "plot_menu")]
+[node name="Main" type="CanvasLayer" unique_id=1113739007 node_paths=PackedStringArray("msg_board", "hr_menu", "rnd_menu", "plot_menu", "map_menu", "tips_menu")]
 script = ExtResource("1_0m3kj")
 msg_board = NodePath("MsgBoard")
 hr_menu = NodePath("HR Menu")
 rnd_menu = NodePath("TreeVis")
 plot_menu = NodePath("LineGraph")
+map_menu = NodePath("WorldBuilding")
+tips_menu = NodePath("DemoTips")
 
 [node name="HR Menu" parent="." unique_id=923998283 instance=ExtResource("4_32q2e")]
 anchors_preset = 0
@@ -29,6 +33,10 @@ grow_vertical = 1
 [node name="MsgBoard" parent="." unique_id=577102138 instance=ExtResource("4_0m3kj")]
 
 [node name="LineGraph" parent="." unique_id=504505439 instance=ExtResource("5_0m3kj")]
+
+[node name="WorldBuilding" parent="." unique_id=1715377144 instance=ExtResource("6_f0fev")]
+
+[node name="DemoTips" parent="." unique_id=1780535948 instance=ExtResource("7_f0fev")]
 
 [node name="Menu Tabs" type="HBoxContainer" parent="." unique_id=1714804118]
 anchors_preset = 2

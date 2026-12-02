@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://c7br4ehgfq45x"]
+
+[ext_resource type="Script" uid="uid://ddd5lak4kn3yf" path="res://Assets/Scripts/UI/Region View/world_building.gd" id="1_xu54x"]
+[ext_resource type="Texture2D" uid="uid://bexcqpirptrdj" path="res://Assets/Textures/Game_Map2.jpg" id="2_xu54x"]
+[ext_resource type="Texture2D" uid="uid://bppjx0v8myjdd" path="res://Assets/Textures/Resources/Pin.png" id="3_4u3v4"]
+[ext_resource type="AudioStream" uid="uid://bbhxhe2ms44y6" path="res://Assets/Sound/tap.wav" id="4_526w2"]
+
+[node name="WorldBuilding" type="Control" unique_id=1715377144]
+custom_minimum_size = Vector2(700, 400)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xu54x")
+
+[node name="Divider" type="HBoxContainer" parent="." unique_id=318249823]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ColorRect" type="ColorRect" parent="Divider" unique_id=250609391]
+custom_minimum_size = Vector2(200, 0)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.16470589, 0.1882353, 0.2509804, 1)
+
+[node name="BuildingList" type="VBoxContainer" parent="Divider/ColorRect" unique_id=423382281]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 648.0
+
+[node name="MapBackground" type="ColorRect" parent="Divider" unique_id=1538181593]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+color = Color(0.039215688, 0.039215688, 0.1254902, 1)
+
+[node name="MapSpace" type="Node2D" parent="Divider/MapBackground" unique_id=1446248599]
+scale = Vector2(2, 2)
+
+[node name="Map" type="TextureRect" parent="Divider/MapBackground/MapSpace" unique_id=237372413]
+clip_contents = true
+offset_left = -135.0
+offset_top = -85.0
+offset_right = 1865.0
+offset_bottom = 682.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_xu54x")
+
+[node name="Pin" type="TextureRect" parent="Divider/MapBackground/MapSpace" unique_id=818870055]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 244.0
+offset_top = 51.5
+offset_right = 260.0
+offset_bottom = 67.5
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -16)
+offset_transform_visual_only = false
+texture = ExtResource("3_4u3v4")
+
+[node name="PinTap" type="AudioStreamPlayer" parent="Divider/MapBackground/MapSpace" unique_id=1267521190]
+stream = ExtResource("4_526w2")
+volume_db = -5.0
+
+[connection signal="gui_input" from="Divider/MapBackground" to="." method="_on_map_background_gui_input"]

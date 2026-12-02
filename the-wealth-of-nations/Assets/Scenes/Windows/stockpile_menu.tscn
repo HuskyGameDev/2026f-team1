@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dj4nsrt0lev6u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f0fev"]
+
+[node name="Stockpile Menu" type="PanelContainer" unique_id=1007617109]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_f0fev")
+
+[node name="Items" type="VBoxContainer" parent="." unique_id=2019585373]
+layout_mode = 2
