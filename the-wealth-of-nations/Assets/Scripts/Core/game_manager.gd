@@ -2,7 +2,9 @@ extends Node
 
 signal reportDay(print: String)
 signal addBuildingLists(buildingSet: Dictionary)
+signal addResourceLists(resourceSet: Dictionary)
 signal builtBuilding
+signal newPricePush
 
 @export var currentTimestamp := 0.0
 @export var interval := 10.0 # seconds per interval
@@ -46,6 +48,7 @@ func startup():
 		if(!buildingTypeCounts.has(b)):
 			buildingTypeCounts.set(b, 0)
 	addBuildingLists.emit(buildingTypeCounts)
+	addResourceLists.emit(resources)
 	initstate = true
 
 func buyBuilding(type: String) -> int:
@@ -69,6 +72,7 @@ func _process(delta: float) -> void:
 	for i in range(passedDays):
 		for r in resdata:
 			updateResourceValue(r)
+		newPricePush.emit()
 			#print(r + " = $" + str(worldprice[r]) + " : " + str(worldsupply[r]))
 	if(passedDays > 0):
 		submitReport()
@@ -104,7 +108,7 @@ func resourceSell(res: String, amt: int) -> Array:
 	if(!resdata.has(res) || res == "Money"): return []
 	var price := worldprice[res] * 0.95
 	var quant := resources[res]
-	amt = min(quant, amt, 100)
+	amt = min(quant, amt, 10000)
 	worldsupply[res] += amt
 	resources[res] -= amt
 	resources["Money"] += floori(price * amt)
@@ -116,7 +120,7 @@ func resourceBuy(res: String, amt: int) -> Array:
 	var wallet := resources["Money"]
 	var price := worldprice[res] * 1.05
 	var quant := worldsupply[res]
-	amt = min(quant, amt, wallet / price, 100)
+	amt = min(quant, amt, wallet / price, 10000)
 	worldsupply[res] -= amt
 	resources[res] += amt
 	resources["Money"] -= floori(price * amt)
@@ -137,7 +141,8 @@ func submitReport():
 	reportDay.emit(text)
 
 func processBuildingEvent():
-	scheduledExecution.sort()
+	# If its very large, just focus on wiping the backlog
+	if(scheduledExecution.size() < 1000): scheduledExecution.sort()
 	for event in scheduledExecution:
 		var arr = scheduledExecution[event]
 		scheduledExecution.erase(event)

@@ -63,6 +63,9 @@ func execute(command: String):
 		"build": 
 			argPrint(args, "ffff50", "ff8050")
 			build(args)
+		"speed": 
+			argPrint(args, "ffff50", "50ffff")
+			gameSpeed(args)
 		"help": 
 			argPrint(args, "ffff50", "ffffff")
 			help(args)
@@ -166,6 +169,14 @@ func build(args: Array[String]):
 		2: addLine(addColor("Bad Args!", "cc5050"))
 		_: addLine("Wildcard Result -> " + str(result))
 
+func gameSpeed(args: Array[String]):
+	if(args.size() < 2 || !args[1].is_valid_float()):
+		addLine(addColor("Failed! Inproper args!", "ff5050"))
+		return
+	addLine(addColor("Game Speed Changed : ", "50ffff") + addColor(str(GameManager.interval), "ffff50")
+		+ " -> " + addColor(args[1], "ff50ff"))
+	GameManager.interval = float(args[1])
+
 func help(_args: Array[String]):
 	addLine(addColor("pds", "ffff50") + " : Prints the dataset for buildings")
 	addLine(addColor("ptt", "ffff50") + " : Prints the dataset for tech tree")
@@ -192,6 +203,11 @@ func help(_args: Array[String]):
 	addLine(addColor("build", "ffff50") + 
 		addColor(" {type}", "ff8050") +
 		" : Builds the provided building, assuming you have the funds.")
+	addLine(addColor("speed", "ffff50") + 
+		addColor(" {rate}", "50ffff") +
+		" : Sets the interval or duration (in seconds) for each day. Lower = Faster.")
+	addLine(addColor("help", "ffff50") + 
+		" : Prints this menu.")
 
 func argPrint(args: PackedStringArray, ...colors: Array) -> void:
 	var text := ""

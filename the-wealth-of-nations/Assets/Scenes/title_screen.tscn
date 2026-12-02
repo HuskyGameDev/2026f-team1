@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bt2f6axjke6tu" path="res://Assets/Textures/Title.jpg" id="1_u0p3m"]
 [ext_resource type="Texture2D" uid="uid://k5giioji35sk" path="res://Assets/Textures/border.png" id="2_aa44o"]
 [ext_resource type="AudioStream" uid="uid://dl5yn365tn5rh" path="res://Assets/Sound/eagle.mp3" id="4_gmbkg"]
+[ext_resource type="FontFile" uid="uid://7xm7e2yg5l7m" path="res://Assets/Fonts/PTSansNarrow-Regular.ttf" id="5_u0p3m"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aa44o"]
 
@@ -81,3 +82,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=821516158]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 991.0
+offset_top = 475.0
+offset_right = 1142.0
+offset_bottom = 638.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("5_u0p3m")
+theme_override_font_sizes/normal_font_size = 16
+text = "Ender Ross
+Dani Reed
+Isaac Kellogg
+Kevin Hock
+Lucien Harris
+Nickolas Trocea
+Noah Strekow"
+horizontal_alignment = 2
+vertical_alignment = 2

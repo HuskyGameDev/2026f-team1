@@ -67,6 +67,8 @@ func _process(_delta: float) -> void:
 	if (dragging):
 		move_to_front()
 		position += local_mouse_pos - drag_offset
+		position.x = clamp(position.x, 0, 1120) # 1152 - 32
+		position.y = clamp(position.y, 0, 616) # 648 - 32
 	
 
 func _gui_input(event: InputEvent) -> void:

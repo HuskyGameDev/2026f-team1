@@ -24,7 +24,7 @@ func _ready() -> void:
 func setState():
 	var buildingData: Dictionary = GameManager.data[buildingName]
 	var outputDict = buildingData["Output"]
-	print(buildingData)
+	#print(buildingData)
 	buildingLabel.text = buildingData["Name"]
 	buildingLabel.add_theme_color_override("font_color", Color.from_string(buildingData["Color"], Color.WHITE))
 	cost = buildingData["Cost"]

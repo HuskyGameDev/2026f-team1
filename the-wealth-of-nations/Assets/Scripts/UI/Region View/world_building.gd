@@ -10,7 +10,7 @@ func _ready() -> void:
 	GameManager.builtBuilding.connect(placeBuilding)
 
 func loadBuildingDisplays(dict: Dictionary[String, int]):
-	print(dict)
+	#print(dict)
 	for b in dict:
 		buildingList.add_child(BuildingDisplay.addBuilding(b))
 

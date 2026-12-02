@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bse2liimy808i"]
+
+[ext_resource type="Script" uid="uid://da6sko8mjbvgg" path="res://Assets/Scripts/UI/Trading/line_graph.gd" id="1_dufa7"]
+
+[node name="LineGraph" type="Control" unique_id=504505439]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dufa7")
+
+[node name="Divider" type="HBoxContainer" parent="." unique_id=370542837]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ColorRect" type="ColorRect" parent="Divider" unique_id=1919485510]
+custom_minimum_size = Vector2(160, 0)
+propagate_maximum_size = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+color = Color(0.16470589, 0.1882353, 0.2509804, 1)
+
+[node name="Scrollable" type="ScrollContainer" parent="Divider/ColorRect" unique_id=742310920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResList" type="VBoxContainer" parent="Divider/ColorRect/Scrollable" unique_id=388772584]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="GraphArea" type="ColorRect" parent="Divider" unique_id=1183440788]
+custom_minimum_size = Vector2(100, 100)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0, 0, 0, 1)
+
+[connection signal="gui_input" from="Divider/GraphArea" to="." method="_on_graph_area_gui_input"]

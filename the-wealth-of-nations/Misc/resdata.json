@@ -48,5 +48,15 @@
 		"Elasticity": 1.6,
 		"Flux": 250,
 		"Snap": 3
+	},
+	"BigTechStock": {
+		"Name": "BigTechStock",
+		"Color": "ccccff",
+		"File": "res://Assets/Textures/Resources/placeholder.png",
+		"BaseValue": 1000,
+		"BaseQuantity": 10000,
+		"Elasticity": 10.0,
+		"Flux": 100,
+		"Snap": 1
 	}
 }

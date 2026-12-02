@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cxh37o6r3a10i"]
 
-[ext_resource type="Script" uid="uid://c1ym8c0tuwa4v" path="res://Assets/Scenes/LineGraph/res_line.gd" id="1_dt0ut"]
+[ext_resource type="Script" uid="uid://c1ym8c0tuwa4v" path="res://Assets/Scripts/UI/Trading/res_line.gd" id="1_dt0ut"]
 
 [node name="ResLine" type="Line2D" unique_id=1752232342]
 points = PackedVector2Array(0, 0, 1152, 0)
+width = 2.0
 script = ExtResource("1_dt0ut")

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dji0sg65qhmwq" path="res://Assets/Scripts/Core/main.gd" id="1_0m3kj"]
 [ext_resource type="PackedScene" uid="uid://d0x2gb5sfp4ek" path="res://Assets/Scenes/Windows/MsgBoard.tscn" id="4_0m3kj"]
 [ext_resource type="PackedScene" uid="uid://d0u1616mnjhp7" path="res://Assets/Scenes/hr_menu.tscn" id="4_32q2e"]
-[ext_resource type="PackedScene" uid="uid://bse2liimy808i" path="res://Assets/Scenes/LineGraph/LineGraph.tscn" id="5_0m3kj"]
+[ext_resource type="PackedScene" uid="uid://bse2liimy808i" path="res://Assets/Scenes/Trading/LineGraph.tscn" id="5_0m3kj"]
 [ext_resource type="PackedScene" uid="uid://c7br4ehgfq45x" path="res://Assets/Scenes/BuildingDisplay/WorldBuilding.tscn" id="6_f0fev"]
 [ext_resource type="PackedScene" uid="uid://d1foq8cbl5e7e" path="res://Assets/Scenes/TechTree/TreeVis.tscn" id="6_oufd1"]
 [ext_resource type="PackedScene" uid="uid://bru3rx6x0vofk" path="res://Assets/Scenes/Windows/DemoTips.tscn" id="7_f0fev"]

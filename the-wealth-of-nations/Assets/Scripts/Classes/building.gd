@@ -19,7 +19,7 @@ func _init(type: String, indata: Dictionary):
 
 func queueActions(inputTime: float):
 	var currentTimestamp := inputTime
-	var schedule := GameManager.scheduledExecution
+	var schedule: Dictionary[float, Array] = GameManager.scheduledExecution
 	var outputRate: float = dataset["Output"]["rate"]
 	var iterations := floori(currentTimestamp * outputRate) - floori(lastTimeStamp * outputRate)
 	for i in range(iterations):

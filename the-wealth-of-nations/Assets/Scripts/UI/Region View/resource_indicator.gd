@@ -17,6 +17,7 @@ func _ready() -> void:
 	setState()
 
 func setState():
+	if(item.is_empty()): return
 	icon.texture = GameManager.resourceTextures[item]
 	if(amt == INT32_MIN): updateAmt()
 	else: count.text = str(amt)
