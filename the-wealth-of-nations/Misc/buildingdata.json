@@ -3,6 +3,7 @@
 		"Name": "Iron Mine",
 		"Color": "ccaa80",
 		"Cost": 100000,
+		"Stage": 0,
 		"Inputs": [
 		],
 		"Output": {
@@ -15,6 +16,7 @@
 		"Name": "Timber Mill",
 		"Color": "aa6450",
 		"Cost": 175000,
+		"Stage": 0,
 		"Inputs": [
 		],
 		"Output": {
@@ -27,6 +29,7 @@
 		"Name": "Steel Foundry",
 		"Color": "5080aa",
 		"Cost": 250000,
+		"Stage": 0,
 		"Inputs": [
 			{
 				"name": "Iron",
@@ -43,6 +46,7 @@
 		"Name": "Furniture Factory",
 		"Color": "aacc50",
 		"Cost": 300000,
+		"Stage": 0,
 		"Inputs": [
 			{
 				"name": "Wood",
@@ -57,6 +61,86 @@
 			"name": "Furniture",
 			"amt": 1,
 			"rate": 2.5
+		}
+	},
+	"sandharvest1": {
+		"Name": "Sand Harvesting",
+		"Color": "cccc80",
+		"Cost": 150000,
+		"Stage": 1,
+		"Inputs": [
+			{
+				"name": "Money",
+				"amt": 1000
+			}
+		],
+		"Output": {
+			"name": "Sand",
+			"amt": 40,
+			"rate": 1
+		}
+	},
+	"papermill1": {
+		"Name": "Paper Mill",
+		"Color": "ccd0dd",
+		"Cost": 200000,
+		"Stage": 1,
+		"Inputs": [
+			{
+				"name": "Wood",
+				"amt": 1
+			},
+			{
+				"name": "Money",
+				"amt": 20
+			}
+		],
+		"Output": {
+			"name": "Paper",
+			"amt": 5,
+			"rate": 20
+		}
+	},
+	"concretemixer1": {
+		"Name": "Concrete Mixer",
+		"Color": "406464",
+		"Cost": 500000,
+		"Stage": 1,
+		"Inputs": [
+			{
+				"name": "Sand",
+				"amt": 1
+			},
+			{
+				"name": "Money",
+				"amt": 600
+			}
+		],
+		"Output": {
+			"name": "Concrete",
+			"amt": 1,
+			"rate": 20
+		}
+	},
+	"glassfurnance1": {
+		"Name": "Glass Furnace",
+		"Color": "aaaacc",
+		"Cost": 1000000,
+		"Stage": 1,
+		"Inputs": [
+			{
+				"name": "Sand",
+				"amt": 100
+			},
+			{
+				"name": "Money",
+				"amt": 1000
+			}
+		],
+		"Output": {
+			"name": "Glass",
+			"amt": 100,
+			"rate": 0.5
 		}
 	}
 }

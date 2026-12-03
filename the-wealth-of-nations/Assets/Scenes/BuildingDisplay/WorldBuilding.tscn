@@ -8,7 +8,7 @@
 [ext_resource type="FontFile" uid="uid://iy1iiumlg6e5" path="res://Assets/Fonts/Cuprum-Bold.ttf" id="6_g8xqa"]
 
 [node name="WorldBuilding" type="Control" unique_id=1715377144]
-custom_minimum_size = Vector2(700, 400)
+custom_minimum_size = Vector2(700, 450)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,6 +44,14 @@ grow_vertical = 2
 
 [node name="BuildingList" type="VBoxContainer" parent="Divider/ColorRect/Scrollable" unique_id=423382281]
 layout_mode = 2
+
+[node name="UpgradeButton" type="Button" parent="Divider/ColorRect/Scrollable/BuildingList" unique_id=1516659578]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.5019608, 1, 1)
+theme_override_fonts/font = ExtResource("6_g8xqa")
+text = "Increase Stage
+($10.000.000)"
 
 [node name="MapBackground" type="ColorRect" parent="Divider" unique_id=1538181593]
 clip_contents = true
@@ -99,4 +107,5 @@ text = "Click on the map to place a pin for your future building and see additio
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="pressed" from="Divider/ColorRect/Scrollable/BuildingList/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
 [connection signal="gui_input" from="Divider/MapBackground" to="." method="_on_map_background_gui_input"]

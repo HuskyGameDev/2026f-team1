@@ -6,6 +6,7 @@ extends Control
 @export var lineArr: Array[ResLine]
 @export var resArr: Array[ResourceDisplay]
 @export var zoom := 1.0
+@export var existingList: Array[String] = []
 
 func _ready() -> void:
 	GameManager.addResourceLists.connect(loadResourceDisplays)
@@ -14,6 +15,8 @@ func _ready() -> void:
 
 func loadResourceDisplays(dict: Dictionary[String, int]):
 	for r in dict:
+		if(existingList.has(r)): continue
+		existingList.append(r)
 		var line := ResLine.addResPlot(r)
 		lineArr.append(line)
 		graphArea.add_child(line)

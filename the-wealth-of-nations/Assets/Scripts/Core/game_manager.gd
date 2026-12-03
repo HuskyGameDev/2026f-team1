@@ -8,6 +8,7 @@ signal newPricePush
 
 @export var currentTimestamp := 0.0
 @export var interval := 10.0 # seconds per interval
+@export var stage := 0
 @export var buildings: Array[Building] = []
 @export var initstate := false
 @export var processLock := false
@@ -37,7 +38,12 @@ signal newPricePush
 
 
 func startup():
+	currentTimestamp = 0.0
 	interval = 10
+	stage = 0
+	buildings = []
+	initstate = false
+	processLock = false
 	resources = {"Money": 250000}
 	worldsupply = {"Money": 1}
 	worldprice = {"Money": 1}
@@ -49,7 +55,16 @@ func startup():
 	buildingPositions = []
 	buildingBill = 0
 
+	initiateStage()
+	for p in miscdata["mapweights"]:
+		mappoints.append(MapPoint.new(p[0], p[1], p[2]))
+		
+	initstate = true
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func initiateStage():
 	for r in resdata:
+		if(!resdata[r]["Stage"] == stage): continue
 		if(!resources.has(r)):
 			resources.set(r, 0)
 		if(!worldprice.has(r)):
@@ -63,15 +78,11 @@ func startup():
 				resdata[r].get_or_add("File", "res://Assets/Textures/Resources/placeholder.png"))
 			)
 	for b in data:
+		if(!data[b]["Stage"] == stage): continue
 		if(!buildingTypeCounts.has(b)):
 			buildingTypeCounts.set(b, 0)
-	for p in miscdata["mapweights"]:
-		mappoints.append(MapPoint.new(p[0], p[1], p[2]))
-		
 	addBuildingLists.emit(buildingTypeCounts)
 	addResourceLists.emit(resources)
-	initstate = true
-	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func buyBuilding(type: String) -> int:
 	if(!data.has(type)): return 2
@@ -115,7 +126,7 @@ func _process(delta: float) -> void:
 	processLock = false
 
 func updateResourceValue(res: String):
-	if(!resdata.has(res)): return
+	if(!resdata.has(res) || !worldsupply.has(res)): return
 	var currentQuant = worldsupply[res]
 	var baseQuant = resdata[res]["BaseQuantity"]
 	var flux: int = resdata[res]["Flux"]
@@ -198,3 +209,8 @@ func getWeightValues(from: Vector2, offset := 0) -> Array:
 func calculateBill():
 	buildingBill = buildingPositions.reduce(func(accum: int, elem: Vector2):
 		return accum + getWeightValues(elem, 10)[1], 0)
+
+func upgrade():
+	resources["Money"] -= 10000000
+	stage += 1
+	initiateStage()

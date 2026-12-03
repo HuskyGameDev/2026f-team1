@@ -5,6 +5,9 @@ extends Control
 @onready var mapPin := $Divider/MapBackground/MapSpace/Pin
 @onready var pinTap := $Divider/MapBackground/MapSpace/PinTap
 @onready var cost := $Divider/MapBackground/PanelContainer/CostText
+@onready var upgrade := $Divider/ColorRect/Scrollable/BuildingList/UpgradeButton
+
+@export var existingList: Array[String] = []
 
 func _ready() -> void:
 	GameManager.addBuildingLists.connect(loadBuildingDisplays)
@@ -14,6 +17,8 @@ func _ready() -> void:
 func loadBuildingDisplays(dict: Dictionary[String, int]):
 	#print(dict)
 	for b in dict:
+		if(existingList.has(b)): continue
+		existingList.append(b)
 		buildingList.add_child(BuildingDisplay.addBuilding(b))
 
 @export var pos := Vector2(-600,-160)
@@ -54,7 +59,7 @@ func placeBuilding():
 	updatePinCost()
 
 func updatePinCost():
-	var arr := GameManager.getWeightValues(mapPin.position)
+	var arr: Array = GameManager.getWeightValues(mapPin.position)
 	var text := "[font_size=16]" 
 	text += "[color=ff5080]Initial Property Fee[/color] = [color=50cc50]$"
 	text += str(arr[0])
@@ -62,4 +67,8 @@ func updatePinCost():
 	text += str(arr[1])
 	text += "[/color][/font_size]"
 	cost.text = text
-	
+
+func _on_upgrade_button_pressed() -> void:
+	if(GameManager.resources["Money"] < 10000000): return
+	GameManager.upgrade()
+	upgrade.disabled = true
