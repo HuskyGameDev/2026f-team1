@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://k5giioji35sk" path="res://Assets/Textures/border.png" id="2_aa44o"]
 [ext_resource type="AudioStream" uid="uid://dl5yn365tn5rh" path="res://Assets/Sound/eagle.mp3" id="4_gmbkg"]
 [ext_resource type="FontFile" uid="uid://7xm7e2yg5l7m" path="res://Assets/Fonts/PTSansNarrow-Regular.ttf" id="5_u0p3m"]
+[ext_resource type="Script" uid="uid://b0gegwr036rco" path="res://Assets/Scripts/UI/Settings/title_settings_menu.gd" id="6_n5hoo"]
+[ext_resource type="AudioStream" uid="uid://c4wloxihc7gp1" path="res://Assets/Sound/Musakv3_ultracompressed_static.mp3" id="7_cyvg6"]
+[ext_resource type="AudioStream" uid="uid://v57luoigw8mx" path="res://Assets/Sound/ambience_resource.tres" id="8_k5lpo"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aa44o"]
 
@@ -19,6 +22,44 @@ texture = ExtResource("2_aa44o")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n5hoo"]
 texture = ExtResource("2_aa44o")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.08468992, 0.08468994, 0.08468988, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33x8s"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(1.042, 0.181, 0.223, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.11815883, 0, 0.0036046067, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gngh"]
+bg_color = Color(0.80398095, 0, 0.117897585, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5s0fj"]
+bg_color = Color(0.043039158, 0.04303915, 0.04303915, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n5hoo"]
+bg_color = Color(0.84705883, 0.36078432, 0.4509804, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5hoo"]
 
 [node name="Title" type="Node2D" unique_id=807488529]
 
@@ -50,11 +91,16 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_aa44o")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_583xk")
 theme_override_styles/hover = SubResource("StyleBoxTexture_1w8gm")
 
-[node name="Leaderboard" type="MenuButton" parent="." unique_id=1934768026]
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="Settings" type="Button" parent="." unique_id=735054512]
+offset_left = 459.0
+offset_top = 495.0
+offset_right = 695.0
+offset_bottom = 558.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_aa44o")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_583xk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1w8gm")
 
-[node name="Settings" type="MenuButton" parent="." unique_id=918370079]
+[node name="Leaderboard" type="MenuButton" parent="." unique_id=1934768026]
 offset_right = 8.0
 offset_bottom = 8.0
 
@@ -106,3 +152,164 @@ Nickolas Trocea
 Noah Strekow"
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="SettingsMenu" type="PanelContainer" parent="." unique_id=660940383]
+visible = false
+offset_left = 382.0
+offset_top = 295.0
+offset_right = 772.0
+offset_bottom = 642.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+script = ExtResource("6_n5hoo")
+
+[node name="Menu" type="Panel" parent="SettingsMenu" unique_id=615459390]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.99, 0.99)
+offset_transform_visual_only = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsMenu/Menu" unique_id=350946806]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.010000001
+anchor_top = 0.007
+anchor_right = 0.032
+anchor_bottom = 0.018000001
+offset_left = -3.8494937
+offset_top = -2.1613
+offset_right = 377.46942
+offset_bottom = 340.4863
+
+[node name="CloseBorder" type="Panel" parent="SettingsMenu/Menu/VBoxContainer" unique_id=1861057698]
+custom_minimum_size = Vector2(33, 33)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_33x8s")
+
+[node name="Close" type="Button" parent="SettingsMenu/Menu/VBoxContainer/CloseBorder" unique_id=1061861020]
+custom_minimum_size = Vector2(31, 31)
+layout_mode = 0
+offset_right = 31.0
+offset_bottom = 31.00001
+size_flags_horizontal = 0
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d0u6y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3gngh")
+text = "X"
+
+[node name="Master" type="HBoxContainer" parent="SettingsMenu/Menu/VBoxContainer" unique_id=1074561019]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Ma" type="Label" parent="SettingsMenu/Menu/VBoxContainer/Master" unique_id=1470566720]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("5_u0p3m")
+text = "Master"
+horizontal_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="SettingsMenu/Menu/VBoxContainer/Master" unique_id=808817873]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_5s0fj")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_n5hoo")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_n5hoo")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spacer" type="Panel" parent="SettingsMenu/Menu/VBoxContainer/Master" unique_id=1477219654]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+theme_override_styles/panel = SubResource("StyleBoxEmpty_n5hoo")
+
+[node name="Music" type="HBoxContainer" parent="SettingsMenu/Menu/VBoxContainer" unique_id=2107852442]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Mu" type="Label" parent="SettingsMenu/Menu/VBoxContainer/Music" unique_id=1107331436]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("5_u0p3m")
+text = "Music"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="SettingsMenu/Menu/VBoxContainer/Music" unique_id=881770104]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_5s0fj")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_n5hoo")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_n5hoo")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spacer" type="Panel" parent="SettingsMenu/Menu/VBoxContainer/Music" unique_id=1966827236]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+theme_override_styles/panel = SubResource("StyleBoxEmpty_n5hoo")
+
+[node name="SFX" type="HBoxContainer" parent="SettingsMenu/Menu/VBoxContainer" unique_id=698545449]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FX" type="Label" parent="SettingsMenu/Menu/VBoxContainer/SFX" unique_id=1967787534]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("5_u0p3m")
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="SettingsMenu/Menu/VBoxContainer/SFX" unique_id=63454031]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBoxFlat_5s0fj")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_n5hoo")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_n5hoo")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Spacer" type="Panel" parent="SettingsMenu/Menu/VBoxContainer/SFX" unique_id=1430603860]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.05
+theme_override_styles/panel = SubResource("StyleBoxEmpty_n5hoo")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=652859709]
+stream = ExtResource("7_cyvg6")
+volume_db = -3.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=1540657897]
+stream = ExtResource("8_k5lpo")
+volume_db = -15.0
+autoplay = true
+bus = &"SFX"
+
+[connection signal="pressed" from="NewGame" to="SettingsMenu" method="_on_new_game_pressed"]
+[connection signal="pressed" from="Continue" to="SettingsMenu" method="_on_continue_pressed"]
+[connection signal="button_up" from="Settings" to="SettingsMenu" method="_on_settings_button_up"]
+[connection signal="button_up" from="SettingsMenu/Menu/VBoxContainer/CloseBorder/Close" to="SettingsMenu" method="_on_close_button_up"]
+[connection signal="value_changed" from="SettingsMenu/Menu/VBoxContainer/Master/MasterSlider" to="SettingsMenu" method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="SettingsMenu/Menu/VBoxContainer/Music/MusicSlider" to="SettingsMenu" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="SettingsMenu/Menu/VBoxContainer/SFX/SFXSlider" to="SettingsMenu" method="_on_sfx_slider_value_changed"]

@@ -25,6 +25,8 @@ script = ExtResource("3_yvefi")
 
 [node name="On" type="AudioStreamPlayer" parent="." unique_id=239980876]
 stream = ExtResource("4_40d4q")
+bus = &"SFX"
 
 [node name="Off" type="AudioStreamPlayer" parent="." unique_id=860958013]
 stream = ExtResource("5_jryql")
+bus = &"SFX"

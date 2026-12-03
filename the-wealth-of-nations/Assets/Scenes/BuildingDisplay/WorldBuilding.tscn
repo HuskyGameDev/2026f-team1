@@ -73,5 +73,6 @@ texture = ExtResource("3_4u3v4")
 [node name="PinTap" type="AudioStreamPlayer" parent="Divider/MapBackground/MapSpace" unique_id=1267521190]
 stream = ExtResource("4_526w2")
 volume_db = -5.0
+bus = &"SFX"
 
 [connection signal="gui_input" from="Divider/MapBackground" to="." method="_on_map_background_gui_input"]
