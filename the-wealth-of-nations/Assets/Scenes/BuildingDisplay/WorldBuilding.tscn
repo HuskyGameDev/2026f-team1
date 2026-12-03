@@ -80,6 +80,7 @@ texture = ExtResource("3_4u3v4")
 [node name="PinTap" type="AudioStreamPlayer" parent="Divider/MapBackground/MapSpace" unique_id=1267521190]
 stream = ExtResource("4_526w2")
 volume_db = -5.0
+bus = &"SFX"
 
 [node name="PanelContainer" type="PanelContainer" parent="Divider/MapBackground" unique_id=540277356]
 custom_minimum_size = Vector2(0, 40)

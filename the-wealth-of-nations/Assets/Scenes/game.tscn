@@ -38,9 +38,11 @@ script = ExtResource("2_lcp10")
 stream = ExtResource("4_hni1o")
 volume_db = -3.0
 autoplay = true
+bus = &"Music"
 parameters/looping = true
 
 [node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=547130326]
 stream = ExtResource("5_hni1o")
 volume_db = -15.0
 autoplay = true
+bus = &"SFX"
