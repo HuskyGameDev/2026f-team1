@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://cqjyvug1siubt"]
 
-[ext_resource type="Script" uid="uid://dtrlowr82mmac" path="res://Assets/Scripts/UI/Main/ui_window.gd" id="1_uo86g"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uo86g"]
 content_margin_left = 8.0
 content_margin_top = 8.0
@@ -14,14 +12,10 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[node name="UI Window" type="PanelContainer" unique_id=1237870241 node_paths=PackedStringArray("label_display", "close_button", "children_viewport")]
+[node name="UI Window" type="PanelContainer" unique_id=1237870241]
 offset_right = 310.0
 offset_bottom = 232.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_uo86g")
-script = ExtResource("1_uo86g")
-label_display = NodePath("Panel/Contents/Header/Label")
-close_button = NodePath("Panel/Contents/Header/Close")
-children_viewport = NodePath("Panel/Contents/Children Viewport")
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=1587749761]
 layout_mode = 2

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cobwo70sm7ik4"]
+
+[ext_resource type="Script" uid="uid://b0qvbuhqskjue" path="res://Assets/Scripts/lose.gd" id="1_27tad"]
+[ext_resource type="FontFile" uid="uid://iy1iiumlg6e5" path="res://Assets/Fonts/Cuprum-Bold.ttf" id="2_kbjv3"]
+
+[node name="Lose" type="ColorRect" unique_id=207133081]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_27tad")
+
+[node name="Label" type="Label" parent="." unique_id=1864136171]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_kbjv3")
+theme_override_font_sizes/font_size = 150
+text = "BANKRUPT!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=313185498]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 440.0
+offset_right = 676.0
+offset_bottom = 490.0
+mouse_filter = 1
+text = "Back to Menu"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

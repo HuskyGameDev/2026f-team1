@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7an3ey2xexxl"]
 
 [ext_resource type="Script" uid="uid://cynkjdder2yfm" path="res://Assets/Scripts/UI/Region View/building_display.gd" id="1_hmjnq"]
+[ext_resource type="StyleBox" uid="uid://bvwa88oklmy4" path="res://Assets/Resources/widget1.tres" id="1_u6wfx"]
 [ext_resource type="Texture2D" uid="uid://r3uj1ku44ksx" path="res://Assets/Textures/Resources/Factory.png" id="2_hmjnq"]
 
 [node name="Building Display" type="PanelContainer" unique_id=309381873]
@@ -8,6 +9,7 @@ custom_minimum_size = Vector2(200, 0)
 custom_maximum_size = Vector2(200, -1)
 offset_right = 200.0
 offset_bottom = 89.0
+theme_override_styles/panel = ExtResource("1_u6wfx")
 script = ExtResource("1_hmjnq")
 
 [node name="Contents" type="VBoxContainer" parent="." unique_id=1192936141]
@@ -16,6 +18,10 @@ layout_mode = 2
 [node name="Header" type="HBoxContainer" parent="Contents" unique_id=1749526061]
 layout_mode = 2
 theme_override_constants/separation = 0
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Contents/Header" unique_id=585751120]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
 
 [node name="Label" type="Label" parent="Contents/Header" unique_id=73815427]
 custom_minimum_size = Vector2(150, 0)

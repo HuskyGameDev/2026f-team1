@@ -1,26 +1,30 @@
 extends Control
 
-@onready var buildingList = $Divider/ColorRect/BuildingList
+@onready var buildingList = $Divider/ColorRect/Scrollable/BuildingList
 @onready var mapSpace := $Divider/MapBackground/MapSpace
 @onready var mapPin := $Divider/MapBackground/MapSpace/Pin
 @onready var pinTap := $Divider/MapBackground/MapSpace/PinTap
+@onready var cost := $Divider/MapBackground/PanelContainer/CostText
 
 func _ready() -> void:
 	GameManager.addBuildingLists.connect(loadBuildingDisplays)
 	GameManager.builtBuilding.connect(placeBuilding)
+	GameManager.newBuildingPos = mapPin.position
 
 func loadBuildingDisplays(dict: Dictionary[String, int]):
 	#print(dict)
 	for b in dict:
 		buildingList.add_child(BuildingDisplay.addBuilding(b))
 
-@export var pos := Vector2(0,0)
-@export var lastPos := Vector2(0,0)
+@export var pos := Vector2(-600,-160)
+@export var lastPos := Vector2(-600,-160)
 @export var draggable := false
 @export var zoom := 2.0
 func _on_map_background_gui_input(event: InputEvent) -> void:
 	if(event.is_action_pressed("tree_node_click")):
 		mapPin.position = (event.position - mapSpace.position) / zoom
+		GameManager.newBuildingPos = mapPin.position
+		updatePinCost()
 		pinTap.play()
 	if(event.is_action_pressed("tree_draggable")): draggable = true
 	if(event.is_action_released("tree_draggable")): 
@@ -47,3 +51,15 @@ func refreshViewport():
 func placeBuilding():
 	mapSpace.add_child(BuildPlace.addBuilding(mapPin.position))
 	mapPin.move_to_front()
+	updatePinCost()
+
+func updatePinCost():
+	var arr := GameManager.getWeightValues(mapPin.position)
+	var text := "[font_size=16]" 
+	text += "[color=ff5080]Initial Property Fee[/color] = [color=50cc50]$"
+	text += str(arr[0])
+	text += "[/color] | [color=ffcc50]Daily Utilities Bill[/color] = [color=50cc50]$"
+	text += str(arr[1])
+	text += "[/color][/font_size]"
+	cost.text = text
+	

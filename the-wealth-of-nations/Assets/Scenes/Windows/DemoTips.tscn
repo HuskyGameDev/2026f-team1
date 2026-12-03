@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://iy1iiumlg6e5" path="res://Assets/Fonts/Cuprum-Bold.ttf" id="1_jd5kn"]
 
 [node name="DemoTips" type="ColorRect" unique_id=1780535948]
-custom_minimum_size = Vector2(300, 300)
+custom_minimum_size = Vector2(300, 320)
 color = Color(0.93333334, 0.8666667, 0.8, 1)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1032393056]
@@ -23,8 +23,10 @@ You have been invited to grow and manage this company!
 
 To start, check the Holdings tab and consider building something. Buildings can either produce raw materials, or craft from existing ones.
 
-Then, check the Trade tab to buy and sell resources. (NOT IMPLEMENTED) It is advised you monitor the fluxuating prices closely.
+Then, check the Trade tab to buy and sell resources. It is advised you monitor the fluxuating prices closely.
 
 When in doubt, consult the terminal. Use \"help\" in the terminal tab labeled \"Commands\" to see a list of commands. All UI interactions can also be made via this terminal.
+
+As a reminder: watch your electrical bill. It is best you don't become a debtor.
 
 [FOR THE DEMO] There are also a number of admin commands to have fun with! :D There is even a \"BigTechStock\" resource only for the demo that fluctuates a lot! Try flipping it!"

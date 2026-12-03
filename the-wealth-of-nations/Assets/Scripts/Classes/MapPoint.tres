@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="MapPoint" format=3 uid="uid://b4v0lr0882xsh"]
+
+[ext_resource type="Script" uid="uid://dw0042l5swvcu" path="res://Assets/Scripts/Classes/mappoint.gd" id="1_ax4v8"]
+
+[resource]
+script = ExtResource("1_ax4v8")

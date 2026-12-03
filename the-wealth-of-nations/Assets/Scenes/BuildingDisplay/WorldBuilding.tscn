@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bexcqpirptrdj" path="res://Assets/Textures/Game_Map2.jpg" id="2_xu54x"]
 [ext_resource type="Texture2D" uid="uid://bppjx0v8myjdd" path="res://Assets/Textures/Resources/Pin.png" id="3_4u3v4"]
 [ext_resource type="AudioStream" uid="uid://bbhxhe2ms44y6" path="res://Assets/Sound/tap.wav" id="4_526w2"]
+[ext_resource type="StyleBox" uid="uid://bvwa88oklmy4" path="res://Assets/Resources/widget1.tres" id="5_elunp"]
+[ext_resource type="FontFile" uid="uid://iy1iiumlg6e5" path="res://Assets/Fonts/Cuprum-Bold.ttf" id="6_g8xqa"]
 
 [node name="WorldBuilding" type="Control" unique_id=1715377144]
 custom_minimum_size = Vector2(700, 400)
@@ -25,17 +27,23 @@ grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="ColorRect" type="ColorRect" parent="Divider" unique_id=250609391]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(210, 0)
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
 color = Color(0.16470589, 0.1882353, 0.2509804, 1)
 
-[node name="BuildingList" type="VBoxContainer" parent="Divider/ColorRect" unique_id=423382281]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 648.0
+[node name="Scrollable" type="ScrollContainer" parent="Divider/ColorRect" unique_id=49724422]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BuildingList" type="VBoxContainer" parent="Divider/ColorRect/Scrollable" unique_id=423382281]
+layout_mode = 2
 
 [node name="MapBackground" type="ColorRect" parent="Divider" unique_id=1538181593]
 clip_contents = true
@@ -45,14 +53,13 @@ mouse_filter = 1
 color = Color(0.039215688, 0.039215688, 0.1254902, 1)
 
 [node name="MapSpace" type="Node2D" parent="Divider/MapBackground" unique_id=1446248599]
+position = Vector2(-600, -160)
 scale = Vector2(2, 2)
 
 [node name="Map" type="TextureRect" parent="Divider/MapBackground/MapSpace" unique_id=237372413]
 clip_contents = true
-offset_left = -135.0
-offset_top = -85.0
-offset_right = 1865.0
-offset_bottom = 682.0
+offset_right = 2000.0
+offset_bottom = 767.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("2_xu54x")
 
@@ -60,10 +67,10 @@ texture = ExtResource("2_xu54x")
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 244.0
-offset_top = 51.5
-offset_right = 260.0
-offset_bottom = 67.5
+offset_left = 379.0
+offset_top = 136.5
+offset_right = 395.0
+offset_bottom = 152.5
 grow_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -16)
@@ -73,5 +80,22 @@ texture = ExtResource("3_4u3v4")
 [node name="PinTap" type="AudioStreamPlayer" parent="Divider/MapBackground/MapSpace" unique_id=1267521190]
 stream = ExtResource("4_526w2")
 volume_db = -5.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Divider/MapBackground" unique_id=540277356]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_styles/panel = ExtResource("5_elunp")
+
+[node name="CostText" type="RichTextLabel" parent="Divider/MapBackground/PanelContainer" unique_id=1667153431]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("6_g8xqa")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "Click on the map to place a pin for your future building and see additional costs."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="gui_input" from="Divider/MapBackground" to="." method="_on_map_background_gui_input"]

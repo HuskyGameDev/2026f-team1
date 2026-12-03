@@ -11,11 +11,13 @@ signal newPricePush
 @export var buildings: Array[Building] = []
 @export var initstate := false
 @export var processLock := false
+@export var newBuildingPos := Vector2(0, 0)
 
 @onready var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Misc/buildingdata.json"))
 @onready var resdata: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Misc/resdata.json"))
+@onready var miscdata: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Misc/miscdata.json"))
 @export var resources: Dictionary[String, int] = {
-	"Money": 300000
+	"Money": 250000
 }
 @export var worldsupply: Dictionary[String, int] = {
 	"Money": 1
@@ -29,8 +31,24 @@ signal newPricePush
 @export var scheduledExecution: Dictionary[float, Array] = {}
 @export var buildingTypeCounts: Dictionary[String, int] = {}
 @export var resourceTextures: Dictionary[String, Texture2D] = {}
+@export var mappoints: Array[MapPoint] = []
+@export var buildingPositions: Array[Vector2] = []
+@export var buildingBill := 0
+
 
 func startup():
+	interval = 10
+	resources = {"Money": 250000}
+	worldsupply = {"Money": 1}
+	worldprice = {"Money": 1}
+	worldpriceYesterday = {"Money": 1}
+	scheduledExecution = {}
+	buildingTypeCounts = {}
+	resourceTextures = {}
+	mappoints = []
+	buildingPositions = []
+	buildingBill = 0
+
 	for r in resdata:
 		if(!resources.has(r)):
 			resources.set(r, 0)
@@ -47,20 +65,31 @@ func startup():
 	for b in data:
 		if(!buildingTypeCounts.has(b)):
 			buildingTypeCounts.set(b, 0)
+	for p in miscdata["mapweights"]:
+		mappoints.append(MapPoint.new(p[0], p[1], p[2]))
+		
 	addBuildingLists.emit(buildingTypeCounts)
 	addResourceLists.emit(resources)
 	initstate = true
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func buyBuilding(type: String) -> int:
 	if(!data.has(type)): return 2
 	var cost: int = data[type]["Cost"]
+	cost += getWeightValues(newBuildingPos)[0]
 	if(resources["Money"] < cost): return 1
 	buildings.append(Building.new(type, data))
+	mappoints.append(MapPoint.new(int(newBuildingPos.x), int(newBuildingPos.y), 10))
+	buildingPositions.append(newBuildingPos)
 	resources["Money"] -= cost
 	builtBuilding.emit()
+	calculateBill()
 	return 0
 
 func _process(delta: float) -> void:
+	if(resources["Money"] < 0): 
+		get_tree().change_scene_to_file("res://Assets/Scenes/Lose.tscn")
+		process_mode = Node.PROCESS_MODE_DISABLED
 	if(!initstate || processLock): return
 	processLock = true
 	var passedTime = delta / interval 
@@ -70,6 +99,7 @@ func _process(delta: float) -> void:
 	# passed is number of intervals since last process loop.
 	@warning_ignore("integer_division")
 	for i in range(passedDays):
+		resources["Money"] -= buildingBill
 		for r in resdata:
 			updateResourceValue(r)
 		newPricePush.emit()
@@ -158,3 +188,13 @@ func processBuildingEvent():
 			for item in out["Inputs"]:
 				resources[item["name"]] -= item["amt"]
 			resources[out["Output"]["name"]] += out["Output"]["amt"]
+
+func getWeightValues(from: Vector2, offset := 0) -> Array:
+	var count: float = mappoints.reduce(func(accum: float, elem: MapPoint):
+		return accum + elem.getWeightFactor(from), 0.0)
+	count -= offset
+	return [floori(1000 * count), floori(5000 / count)]
+
+func calculateBill():
+	buildingBill = buildingPositions.reduce(func(accum: int, elem: Vector2):
+		return accum + getWeightValues(elem, 10)[1], 0)
