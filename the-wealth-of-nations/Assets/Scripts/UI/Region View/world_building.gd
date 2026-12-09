@@ -5,6 +5,7 @@ extends Control
 @onready var mapPin := $Divider/MapBackground/MapSpace/Pin
 @onready var pinTap := $Divider/MapBackground/MapSpace/PinTap
 @onready var cost := $Divider/MapBackground/PanelContainer/CostText
+@onready var bill := $Divider/MapBackground/Electric/CostText
 @onready var upgrade := $Divider/ColorRect/Scrollable/BuildingList/UpgradeButton
 
 @export var existingList: Array[String] = []
@@ -57,6 +58,7 @@ func placeBuilding():
 	mapSpace.add_child(BuildPlace.addBuilding(mapPin.position))
 	mapPin.move_to_front()
 	updatePinCost()
+	updateBill()
 
 func updatePinCost():
 	var arr: Array = GameManager.getWeightValues(mapPin.position)
@@ -67,6 +69,10 @@ func updatePinCost():
 	text += str(arr[1])
 	text += "[/color][/font_size]"
 	cost.text = text
+
+func updateBill():
+	bill.text = "[color=ffff50]Electrical Bill[/color] : [color=50cc50] $" + str(
+		GameManager.buildingBill) + "[/color]"
 
 func _on_upgrade_button_pressed() -> void:
 	if(GameManager.resources["Money"] < 10000000): return

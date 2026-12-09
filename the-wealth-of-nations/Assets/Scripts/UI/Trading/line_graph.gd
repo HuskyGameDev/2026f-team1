@@ -14,10 +14,13 @@ func _ready() -> void:
 	updateState = false
 
 func loadResourceDisplays(dict: Dictionary[String, int]):
+	var longest: int = lineArr.reduce(func(accum: int, elem: ResLine):
+		return maxi(accum, elem.priceHistory.size())
+	, 2)
 	for r in dict:
 		if(existingList.has(r)): continue
 		existingList.append(r)
-		var line := ResLine.addResPlot(r)
+		var line := ResLine.addResPlot(r, longest)
 		lineArr.append(line)
 		graphArea.add_child(line)
 		var resIndicator := ResourceDisplay.addResourceDisplay(r)

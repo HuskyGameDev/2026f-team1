@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://drsdoynx54vrr"]
 
-[ext_resource type="Script" uid="uid://cj8sf7ddujpo2" path="res://Assets/Scripts/UI/RnD/node.gd" id="1_8i61d"]
+[ext_resource type="Script" uid="uid://bs2sqncrt2klp" path="res://Assets/Scripts/UI/RnD/node.gd" id="1_8i61d"]
 [ext_resource type="AudioStream" uid="uid://c0q07jmg2s7cd" path="res://Assets/Sound/enter.wav" id="2_e54xp"]
 [ext_resource type="FontFile" uid="uid://7xm7e2yg5l7m" path="res://Assets/Fonts/PTSansNarrow-Regular.ttf" id="2_igh5x"]
 [ext_resource type="AudioStream" uid="uid://6tpslvqthkvl" path="res://Assets/Sound/exit.wav" id="3_y2kia"]

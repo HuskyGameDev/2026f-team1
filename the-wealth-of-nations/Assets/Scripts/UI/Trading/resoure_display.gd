@@ -11,6 +11,7 @@ const scene_path : String = "res://Assets/Scenes/Trading/ResoureDisplay.tscn"
 @onready var indicator := $Container/Contents/IconBox
 @onready var buyButton := $Container/Contents/Buttons/Buy
 @onready var sellButton := $Container/Contents/Buttons/Sell
+@onready var tradeAmt := $Container/Contents/Buttons/Amount
 
 static func addResourceDisplay(resourceStr: String) -> ResourceDisplay:
 	var new : ResourceDisplay = preload(scene_path).instantiate()
@@ -32,7 +33,12 @@ func updateAmt():
 	indicatorActual.updateAmt()
 
 func _on_buy_pressed() -> void:
-	EventBus.pushConsoleCommand.emit("buy " + resource + " 100")
+	var amt: String = "" if(!tradeAmt.text.is_valid_int())else tradeAmt.text
+	EventBus.pushConsoleCommand.emit("buy " + resource + " " + amt)
 
 func _on_sell_pressed() -> void:
-	EventBus.pushConsoleCommand.emit("sell " + resource + " 100")
+	var amt: String = "" if(!tradeAmt.text.is_valid_int())else tradeAmt.text
+	EventBus.pushConsoleCommand.emit("sell " + resource + " " + amt)
+
+func _on_amount_text_submitted(new_text: String) -> void:
+	print(new_text)

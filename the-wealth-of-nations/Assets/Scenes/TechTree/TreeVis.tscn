@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1foq8cbl5e7e"]
 
-[ext_resource type="Script" uid="uid://c5jpp4s3po0pc" path="res://Assets/Scripts/UI/RnD/tree_vis.gd" id="1_1gtb8"]
+[ext_resource type="Script" uid="uid://lok0ci0fli8h" path="res://Assets/Scripts/UI/RnD/tree_vis.gd" id="1_1gtb8"]
 [ext_resource type="PackedScene" uid="uid://bwpqh5bfpu7ro" path="res://Assets/Scenes/TechTree/NodeSpace.tscn" id="1_e0w8l"]
 
 [node name="TreeVis" type="Control" unique_id=251890334]

@@ -7,12 +7,14 @@ const scene_path : String = "res://Assets/Scenes/Trading/ResLine.tscn"
 @export var resColor: String
 @export var maxPrice: int
 @export var minPrice: int
+@export var startLen: int
 @export var updateState: bool
 @export var priceHistory := []
 
-static func addResPlot(res: String) -> ResLine:
+static func addResPlot(res: String, length := 2) -> ResLine:
 	var new : ResLine = preload(scene_path).instantiate()
 	new.resource = res
+	new.startLen = length
 	return new
 
 func _ready() -> void:
@@ -22,7 +24,7 @@ func _ready() -> void:
 	resColor = resDict["Color"]
 	default_color = Color.from_string(resColor, Color.WHITE)
 	updateState = false
-	for i in range(2): priceHistory.append(GameManager.worldprice[resource])
+	for i in range(startLen): priceHistory.append(GameManager.worldprice[resource])
 
 func updateData():
 	priceHistory.append(GameManager.worldprice[resource])

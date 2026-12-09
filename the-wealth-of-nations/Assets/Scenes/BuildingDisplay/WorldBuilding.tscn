@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://ddd5lak4kn3yf" path="res://Assets/Scripts/UI/Region View/world_building.gd" id="1_xu54x"]
 [ext_resource type="Texture2D" uid="uid://bexcqpirptrdj" path="res://Assets/Textures/Game_Map2.jpg" id="2_xu54x"]
 [ext_resource type="Texture2D" uid="uid://bppjx0v8myjdd" path="res://Assets/Textures/Resources/Pin.png" id="3_4u3v4"]
+[ext_resource type="StyleBox" uid="uid://c70u33wwxq3uh" path="res://Assets/Resources/widget2-off.tres" id="3_8u3oe"]
 [ext_resource type="AudioStream" uid="uid://bbhxhe2ms44y6" path="res://Assets/Sound/tap.wav" id="4_526w2"]
+[ext_resource type="StyleBox" uid="uid://c6cjpgvs7m0io" path="res://Assets/Resources/widget2-hover.tres" id="4_rlacd"]
 [ext_resource type="StyleBox" uid="uid://bvwa88oklmy4" path="res://Assets/Resources/widget1.tres" id="5_elunp"]
 [ext_resource type="FontFile" uid="uid://iy1iiumlg6e5" path="res://Assets/Fonts/Cuprum-Bold.ttf" id="6_g8xqa"]
 
@@ -50,6 +52,8 @@ custom_minimum_size = Vector2(200, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6666667, 0.5019608, 1, 1)
 theme_override_fonts/font = ExtResource("6_g8xqa")
+theme_override_styles/normal = ExtResource("3_8u3oe")
+theme_override_styles/hover = ExtResource("4_rlacd")
 text = "Increase Stage
 ($10.000.000)"
 
@@ -104,6 +108,29 @@ theme_override_fonts/normal_font = ExtResource("6_g8xqa")
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
 text = "Click on the map to place a pin for your future building and see additional costs."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Electric" type="PanelContainer" parent="Divider/MapBackground" unique_id=1539334201]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = ExtResource("5_elunp")
+
+[node name="CostText" type="RichTextLabel" parent="Divider/MapBackground/Electric" unique_id=1060368800]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("6_g8xqa")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+text = "[color=ffff50]Electrical Bill[/color] : [color=50cc50]$0[/color]"
 horizontal_alignment = 1
 vertical_alignment = 1
 

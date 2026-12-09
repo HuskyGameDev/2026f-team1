@@ -9,12 +9,14 @@ static var inst : Main
 @export var plot_menu : Control
 @export var map_menu : Control
 @export var tips_menu : Control
+@export var speed_menu : Control
 var msg_window : WindowBase
 var hr_window : WindowBase
 var rnd_window : WindowBase
 var plot_window : WindowBase
 var map_window : WindowBase
 var tips_window : WindowBase
+var speed_window : WindowBase
 
 @onready var menutabs := $"Menu Tabs"
 
@@ -32,6 +34,8 @@ func _ready() -> void:
 	addButton("Holdings", map_window)
 	push_window("tips_window", "tips_menu", "Demo Tips")
 	addButton("Demo Tips", tips_window)
+	push_window("speed_window", "speed_menu", "Speed Deck")
+	addButton("Speed Deck", speed_window)
 	tips_window.show()
 	tips_window.position = Vector2(725,75)
 	GameManager.startup()

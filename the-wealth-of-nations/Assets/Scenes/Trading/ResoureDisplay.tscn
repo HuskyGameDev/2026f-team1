@@ -4,6 +4,9 @@
 [ext_resource type="StyleBox" uid="uid://bvwa88oklmy4" path="res://Assets/Resources/widget1.tres" id="1_h8pm8"]
 [ext_resource type="Script" uid="uid://cxsi0to6ktdxk" path="res://Assets/Scripts/UI/Trading/resoure_display.gd" id="1_lnx6k"]
 [ext_resource type="FontFile" uid="uid://iy1iiumlg6e5" path="res://Assets/Fonts/Cuprum-Bold.ttf" id="3_lnx6k"]
+[ext_resource type="StyleBox" uid="uid://c70u33wwxq3uh" path="res://Assets/Resources/widget2-off.tres" id="5_wglki"]
+[ext_resource type="StyleBox" uid="uid://c6cjpgvs7m0io" path="res://Assets/Resources/widget2-hover.tres" id="6_arrfj"]
+[ext_resource type="StyleBox" uid="uid://dmoah45jkwgym" path="res://Assets/Resources/widget2-on.tres" id="6_gr782"]
 
 [node name="Resoure Display" type="Panel" unique_id=1797296241]
 custom_minimum_size = Vector2(150, 60)
@@ -64,7 +67,23 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.5019608, 0.93333334, 0.5882353, 1)
 theme_override_fonts/font = ExtResource("3_lnx6k")
 theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("5_wglki")
+theme_override_styles/hover = ExtResource("6_arrfj")
 text = "Bulk Buy"
+
+[node name="Amount" type="LineEdit" parent="Container/Contents/Buttons" unique_id=66639249]
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lnx6k")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("5_wglki")
+theme_override_styles/focus = ExtResource("6_gr782")
+text = "100"
+placeholder_text = "Amt"
+alignment = 1
+max_length = 3
+keep_editing_on_text_submit = true
+select_all_on_focus = true
 
 [node name="Sell" type="Button" parent="Container/Contents/Buttons" unique_id=1898879849]
 custom_maximum_size = Vector2(-1, 15)
@@ -73,6 +92,8 @@ size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.93333334, 0.5019608, 0.5882353, 1)
 theme_override_fonts/font = ExtResource("3_lnx6k")
 theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = ExtResource("5_wglki")
+theme_override_styles/hover = ExtResource("6_arrfj")
 text = "Bulk Sell"
 
 [node name="Spacer2" type="AspectRatioContainer" parent="Container/Contents" unique_id=1469961473]
@@ -81,4 +102,5 @@ custom_maximum_size = Vector2(-1, 2)
 layout_mode = 2
 
 [connection signal="pressed" from="Container/Contents/Buttons/Buy" to="." method="_on_buy_pressed"]
+[connection signal="text_submitted" from="Container/Contents/Buttons/Amount" to="." method="_on_amount_text_submitted"]
 [connection signal="pressed" from="Container/Contents/Buttons/Sell" to="." method="_on_sell_pressed"]

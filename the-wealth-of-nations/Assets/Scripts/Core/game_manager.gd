@@ -90,11 +90,11 @@ func buyBuilding(type: String) -> int:
 	cost += getWeightValues(newBuildingPos)[0]
 	if(resources["Money"] < cost): return 1
 	buildings.append(Building.new(type, data))
-	mappoints.append(MapPoint.new(int(newBuildingPos.x), int(newBuildingPos.y), 10))
+	mappoints.append(MapPoint.new(int(newBuildingPos.x), int(newBuildingPos.y), 5))
 	buildingPositions.append(newBuildingPos)
 	resources["Money"] -= cost
-	builtBuilding.emit()
 	calculateBill()
+	builtBuilding.emit()
 	return 0
 
 func _process(delta: float) -> void:
@@ -184,7 +184,7 @@ func submitReport():
 func processBuildingEvent():
 	# If its very large, just focus on wiping the backlog
 	if(scheduledExecution.size() < 1000): scheduledExecution.sort()
-	for event in scheduledExecution:
+	for event in scheduledExecution.keys():
 		var arr = scheduledExecution[event]
 		scheduledExecution.erase(event)
 		for eventname in arr:
@@ -204,11 +204,11 @@ func getWeightValues(from: Vector2, offset := 0) -> Array:
 	var count: float = mappoints.reduce(func(accum: float, elem: MapPoint):
 		return accum + elem.getWeightFactor(from), 0.0)
 	count -= offset
-	return [floori(1000 * count), floori(5000 / count)]
+	return [floori(1000 * count), floori(5000 / count) + 25]
 
 func calculateBill():
 	buildingBill = buildingPositions.reduce(func(accum: int, elem: Vector2):
-		return accum + getWeightValues(elem, 10)[1], 0)
+		return accum + getWeightValues(elem, 5)[1], 0)
 
 func upgrade():
 	resources["Money"] -= 10000000
