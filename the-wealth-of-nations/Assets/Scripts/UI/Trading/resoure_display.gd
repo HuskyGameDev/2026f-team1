@@ -40,5 +40,13 @@ func _on_sell_pressed() -> void:
 	var amt: String = "" if(!tradeAmt.text.is_valid_int())else tradeAmt.text
 	EventBus.pushConsoleCommand.emit("sell " + resource + " " + amt)
 
-func _on_amount_text_submitted(new_text: String) -> void:
-	print(new_text)
+func _on_amount_text_changed(new_text: String) -> void:
+	var curColumn: int = tradeAmt.caret_column
+	var filterText := new_text
+	if(filterText.is_valid_int()):
+		tradeAmt.add_theme_color_override("font_color", Color.from_string("ffffff", Color.WHITE))
+		filterText = str(clampi(int(filterText), 0, 100))
+	else:
+		tradeAmt.add_theme_color_override("font_color", Color.from_string("ff5050", Color.RED))
+	tradeAmt.text = filterText
+	tradeAmt.caret_column = clampi(curColumn, 0, filterText.length())

@@ -102,5 +102,5 @@ custom_maximum_size = Vector2(-1, 2)
 layout_mode = 2
 
 [connection signal="pressed" from="Container/Contents/Buttons/Buy" to="." method="_on_buy_pressed"]
-[connection signal="text_submitted" from="Container/Contents/Buttons/Amount" to="." method="_on_amount_text_submitted"]
+[connection signal="text_changed" from="Container/Contents/Buttons/Amount" to="." method="_on_amount_text_changed"]
 [connection signal="pressed" from="Container/Contents/Buttons/Sell" to="." method="_on_sell_pressed"]
